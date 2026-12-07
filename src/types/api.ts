@@ -257,12 +257,18 @@ export interface HealthStatus {
   checks?: Record<string, unknown>;
 }
 
-export interface PaginatedResponse<T> {
-  data: T[];
+export interface PaginationMeta {
   total: number;
   page: number;
-  pageSize: number;
-  hasMore: boolean;
+  limit: number;
+  totalPages: number;
+  hasMore?: boolean;
+  nextCursor?: string | null;
+}
+
+export interface PaginatedResponse<T> {
+  data: T[];
+  meta: PaginationMeta;
 }
 
 export interface SseEventEnvelope<T = unknown> {
