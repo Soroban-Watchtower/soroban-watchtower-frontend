@@ -13,8 +13,12 @@ export interface UseLiveStreamOptions {
  */
 export function useLiveStream(options: UseLiveStreamOptions = {}) {
   const {
-    url = process.env.NEXT_PUBLIC_SSE_STREAM_URL ??
-      "http://localhost:8080/api/v1/stream",
+    url = `${
+      (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:4000").replace(
+        /\/+$/,
+        ""
+      )
+    }/api/v1/stream`,
     enabled = false,
   } = options;
 

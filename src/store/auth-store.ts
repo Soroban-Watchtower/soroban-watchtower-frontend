@@ -8,7 +8,9 @@ export interface AuthState {
 }
 
 const DEFAULT_NETWORK: StellarNetwork =
-  process.env.NEXT_PUBLIC_DEFAULT_NETWORK === "mainnet" ? "mainnet" : "testnet";
+  process.env.NEXT_PUBLIC_DEFAULT_NETWORK?.toLowerCase() === "mainnet"
+    ? "mainnet"
+    : "testnet";
 
 export const initialAuthState: AuthState = {
   apiKey: null,
