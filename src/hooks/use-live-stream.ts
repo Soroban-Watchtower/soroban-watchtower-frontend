@@ -1,43 +1,68 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { SseClient, SseConnectionState } from "@/lib/sse-client";
+import {
+  SseClient,
+  type SseConnectionState,
+  type SseStreamChannel,
+  type SseStreamFilters,
+} from "@/lib/sse-client";
+import { useAuthStore } from "@/store/auth-store";
 
-export interface UseLiveStreamOptions {
+export interface UseLiveStreamOptions<TData = unknown> {
+  channel?: SseStreamChannel;
   url?: string;
+  filters?: SseStreamFilters;
   enabled?: boolean;
+  onData?: (data: TData, eventName: string) => void;
 }
 
 /**
- * Live SSE hook ready to hydrate React Query cache and ring-buffer state.
+ * Live SSE hook wired to the active auth session API key and Watchtower stream channels.
  */
-export function useLiveStream(options: UseLiveStreamOptions = {}) {
+export function useLiveStream<TData = unknown>(
+  options: UseLiveStreamOptions<TData> = {}
+) {
   const {
-    url = `${
-      (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:4000").replace(
-        /\/+$/,
-        ""
-      )
-    }/api/v1/stream`,
+    channel = "alerts",
+    url,
+    filters,
     enabled = false,
+    onData,
   } = options;
+
+  const apiKey = useAuthStore((state) => state.apiKey);
+  const contractId = filters?.contractId;
+  const severity = filters?.severity;
+  const network = filters?.network;
 
   const [connectionState, setConnectionState] =
     useState<SseConnectionState>("idle");
+  const [lastKeepaliveAt, setLastKeepaliveAt] = useState<number | null>(null);
 
   useEffect(() => {
     if (!enabled) return;
 
-    const client = new SseClient({
+    const client = new SseClient<TData>({
+      channel,
       url,
-      onStateChange: setConnectionState,
+      apiKey,
+      filters: { contractId, severity, network },
+      onStateChange: (nextState, snapshot) => {
+        setConnectionState(nextState);
+        setLastKeepaliveAt(snapshot.lastKeepaliveAt);
+      },
+      onKeepalive: (timestamp) => {
+        setLastKeepaliveAt(timestamp);
+      },
+      onData: onData ? (data, eventName) => onData(data, eventName) : undefined,
     });
 
     client.connect();
     return () => {
       client.disconnect();
     };
-  }, [url, enabled]);
+  }, [channel, url, apiKey, contractId, severity, network, enabled, onData]);
 
-  return { connectionState };
+  return { connectionState, lastKeepaliveAt };
 }
