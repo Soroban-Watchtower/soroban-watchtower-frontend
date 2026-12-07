@@ -1,3 +1,4 @@
+import { Navbar } from "@/components/landing/Navbar";
 import { Hero } from "@/components/landing/Hero";
 import { Architecture } from "@/components/landing/Architecture";
 import { Features } from "@/components/landing/Features";
@@ -6,12 +7,21 @@ import { Cta } from "@/components/landing/Cta";
 
 export default function LandingPage() {
   return (
-    <main className="flex-1">
-      <Hero />
-      <Architecture />
-      <Features />
-      <PricingOss />
-      <Cta />
-    </main>
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <Navbar />
+      <main className="flex-1">
+        <Hero />
+        <div id="features" className="scroll-mt-16">
+          <Features />
+        </div>
+        <div id="architecture" className="scroll-mt-16">
+          <Architecture />
+        </div>
+        <div id="active-defense" className="scroll-mt-16">
+          <PricingOss />
+        </div>
+        <Cta />
+      </main>
+    </div>
   );
 }
