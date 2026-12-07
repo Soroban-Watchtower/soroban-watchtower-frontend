@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/landing/Navbar";
 import { HeroSection } from "@/components/landing/HeroSection";
+import { MetricsStrip } from "@/components/landing/MetricsStrip";
 import { Architecture } from "@/components/landing/Architecture";
 import { Features } from "@/components/landing/Features";
 import { PricingOss } from "@/components/landing/PricingOss";
@@ -11,6 +12,7 @@ export default function LandingPage() {
       <Navbar />
       <main className="flex-1">
         <HeroSection />
+        <MetricsStrip />
         <div id="features" className="scroll-mt-16">
           <Features />
         </div>
