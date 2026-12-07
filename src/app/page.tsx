@@ -6,6 +6,7 @@ import { FeaturesGrid } from "@/components/landing/FeaturesGrid";
 import { QuickstartSection } from "@/components/landing/QuickstartSection";
 import { PricingOss } from "@/components/landing/PricingOss";
 import { Cta } from "@/components/landing/Cta";
+import { Footer } from "@/components/landing/Footer";
 
 export default function LandingPage() {
   return (
@@ -26,6 +27,7 @@ export default function LandingPage() {
         <QuickstartSection />
         <Cta />
       </main>
+      <Footer />
     </div>
   );
 }
