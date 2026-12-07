@@ -15,8 +15,8 @@ const NAV_ITEMS = [
 
 export function Sidebar() {
   return (
-    <aside className="w-60 border-r border-zinc-800 bg-zinc-950 p-4">
-      <Link href="/" className="mb-6 block text-sm font-semibold tracking-wide">
+    <aside className="w-60 border-r border-sidebar-border bg-sidebar p-4 text-sidebar-foreground">
+      <Link href="/" className="mb-6 block text-sm font-semibold tracking-wide text-foreground">
         Soroban Watchtower
       </Link>
       <nav aria-label="Dashboard navigation" className="space-y-1">
@@ -24,7 +24,7 @@ export function Sidebar() {
           <Link
             key={item.href}
             href={item.href}
-            className="block rounded-md px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-900 hover:text-white"
+            className="block rounded-md px-3 py-2 text-sm text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
           >
             {item.label}
           </Link>
