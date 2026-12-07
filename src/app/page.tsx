@@ -3,6 +3,7 @@ import { HeroSection } from "@/components/landing/HeroSection";
 import { MetricsStrip } from "@/components/landing/MetricsStrip";
 import { ArchitectureFlow } from "@/components/landing/ArchitectureFlow";
 import { FeaturesGrid } from "@/components/landing/FeaturesGrid";
+import { QuickstartSection } from "@/components/landing/QuickstartSection";
 import { PricingOss } from "@/components/landing/PricingOss";
 import { Cta } from "@/components/landing/Cta";
 
@@ -22,6 +23,7 @@ export default function LandingPage() {
         <div id="active-defense" className="scroll-mt-16">
           <PricingOss />
         </div>
+        <QuickstartSection />
         <Cta />
       </main>
     </div>
