@@ -1,5 +1,5 @@
 import { Navbar } from "@/components/landing/Navbar";
-import { Hero } from "@/components/landing/Hero";
+import { HeroSection } from "@/components/landing/HeroSection";
 import { Architecture } from "@/components/landing/Architecture";
 import { Features } from "@/components/landing/Features";
 import { PricingOss } from "@/components/landing/PricingOss";
@@ -10,7 +10,7 @@ export default function LandingPage() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />
       <main className="flex-1">
-        <Hero />
+        <HeroSection />
         <div id="features" className="scroll-mt-16">
           <Features />
         </div>
