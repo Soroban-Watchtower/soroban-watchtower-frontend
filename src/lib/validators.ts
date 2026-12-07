@@ -83,21 +83,22 @@ export const ruleTypeSchema = z.enum([
 ]);
 
 export const apiKeyScopeSchema = z.enum([
-  "contracts:read",
-  "contracts:write",
-  "rules:read",
-  "rules:write",
-  "alerts:read",
-  "alerts:write",
-  "events:read",
-  "defender:read",
-  "defender:execute",
-  "channels:read",
-  "channels:write",
-  "quarantine:read",
-  "quarantine:write",
-  "api-keys:manage",
-  "admin",
+  "*",
+  "read:telemetry",
+  "read:contracts",
+  "write:contracts",
+  "read:rules",
+  "write:rules",
+  "read:alerts",
+  "write:alerts",
+  "read:events",
+  "read:defender",
+  "write:defender",
+  "read:channels",
+  "write:channels",
+  "read:quarantine",
+  "write:quarantine",
+  "admin:keys",
 ]);
 
 // ---------------------------------------------------------------------------
