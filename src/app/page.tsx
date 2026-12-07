@@ -2,7 +2,7 @@ import { Navbar } from "@/components/landing/Navbar";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { MetricsStrip } from "@/components/landing/MetricsStrip";
 import { Architecture } from "@/components/landing/Architecture";
-import { Features } from "@/components/landing/Features";
+import { FeaturesGrid } from "@/components/landing/FeaturesGrid";
 import { PricingOss } from "@/components/landing/PricingOss";
 import { Cta } from "@/components/landing/Cta";
 
@@ -14,7 +14,7 @@ export default function LandingPage() {
         <HeroSection />
         <MetricsStrip />
         <div id="features" className="scroll-mt-16">
-          <Features />
+          <FeaturesGrid />
         </div>
         <div id="architecture" className="scroll-mt-16">
           <Architecture />
