@@ -1,7 +1,7 @@
-import { AlertSeverity } from "@/types/api";
+import { Severity } from "@/types/api";
 
 export interface SeverityBadgeProps {
-  severity: AlertSeverity;
+  severity: Severity;
 }
 
 export function SeverityBadge({ severity }: SeverityBadgeProps) {

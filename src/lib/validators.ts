@@ -1,6 +1,8 @@
+import { Network } from "@/types/api";
+
 /**
  * Validation helpers and schema placeholders mirroring backend validation rules.
- * Ready to be expanded with Zod schemas once `zod` is installed.
+ * Ready to be expanded with Zod schemas.
  */
 
 const STELLAR_CONTRACT_ID_REGEX = /^C[A-Z2-7]{55}$/;
@@ -17,7 +19,7 @@ export function isValidAccountId(value: string): boolean {
 export interface RegisterContractInput {
   contractId: string;
   name: string;
-  network: "testnet" | "mainnet";
+  network: Network;
   tags?: string[];
 }
 

@@ -1,7 +1,7 @@
-import { WatchtowerAlert } from "@/types/api";
+import { AlertPayload } from "@/types/api";
 
 export interface UseAlertsResult {
-  alerts: WatchtowerAlert[];
+  alerts: AlertPayload[];
   isLoading: boolean;
   error: Error | null;
 }

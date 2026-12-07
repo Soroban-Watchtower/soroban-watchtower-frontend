@@ -1,11 +1,11 @@
-import { DecodedSorobanEvent, WatchtowerAlert } from "@/types/api";
+import { AlertPayload, DecodedSorobanEvent } from "@/types/api";
 import { SseConnectionState } from "@/lib/sse-client";
 
 export const MAX_RING_BUFFER_SIZE = 200;
 
 export interface StreamState {
   connectionState: SseConnectionState;
-  alerts: WatchtowerAlert[];
+  alerts: AlertPayload[];
   events: DecodedSorobanEvent[];
   lastEventAt: string | null;
 }

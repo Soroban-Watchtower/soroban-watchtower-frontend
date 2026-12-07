@@ -1,8 +1,8 @@
-import { WatchtowerAlert } from "@/types/api";
+import { AlertPayload } from "@/types/api";
 import { SeverityBadge } from "./SeverityBadge";
 
 export interface AlertCardProps {
-  alert: WatchtowerAlert;
+  alert: AlertPayload;
 }
 
 export function AlertCard({ alert }: AlertCardProps) {
