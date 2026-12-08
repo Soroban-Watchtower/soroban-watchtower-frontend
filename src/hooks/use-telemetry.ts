@@ -17,8 +17,14 @@ export interface ContractTelemetry {
   window?: string;
   totalEvents: number;
   eventsPerMinute: number;
+  outflowVolumeStroops?: string;
   totalOutflowStroops?: string;
+  outflowVelocityStroopsPerMin?: string;
+  burstRate?: number;
   failedTxCount?: number;
+  ledgerCursorLag?: number;
+  cursorLag?: number;
+  latestNetworkLedger?: number | null;
   activeAlertsCount?: number;
   lastEventAt?: string | null;
   lastLedger?: number | null;
