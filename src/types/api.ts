@@ -188,6 +188,12 @@ export interface MonitoredContract {
   network: Network;
   enabled: boolean;
   tags?: string[];
+  ruleCount?: number;
+  _count?: {
+    rules?: number;
+    alerts?: number;
+    events?: number;
+  };
   createdAt: string;
   updatedAt: string;
 }
