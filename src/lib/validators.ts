@@ -150,6 +150,7 @@ export const createRuleSchema = z.object({
   windowSeconds: z.number().int().positive().max(86_400).optional(),
   threshold: z.union([z.string().trim().min(1), z.number().nonnegative()]).optional(),
   config: z.record(z.string(), z.unknown()).default({}),
+  channelIds: z.array(z.string().min(1)).optional(),
   actionPolicy: responseActionPolicySchema.optional(),
 });
 

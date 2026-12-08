@@ -7,12 +7,15 @@ import {
   ChevronLeft,
   ChevronRight,
   Loader2,
+  Plus,
   RefreshCw,
   ShieldAlert,
   SlidersHorizontal,
   Trash2,
+  X,
 } from "lucide-react";
 import { SeverityBadge } from "@/components/alerts/SeverityBadge";
+import { RuleBuilderForm } from "@/components/rules/RuleBuilderForm";
 import { Button } from "@/components/ui/button";
 import { useContracts } from "@/hooks/use-contracts";
 import { useDeleteRule, useRules, useUpdateRule } from "@/hooks/use-rules";
@@ -63,6 +66,7 @@ export function RulesView() {
     "ALL" | "ENABLED" | "DISABLED"
   >("ALL");
   const [page, setPage] = useState(1);
+  const [isBuilderOpen, setIsBuilderOpen] = useState(false);
 
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -131,19 +135,36 @@ export function RulesView() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => void rulesQuery.refetch()}
-          disabled={rulesQuery.isFetching}
-          className="inline-flex items-center gap-1.5 self-start rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-soroban/40 hover:bg-surface-elevated disabled:opacity-60 sm:self-auto"
-        >
-          <RefreshCw
-            className={`h-3.5 w-3.5 text-soroban ${
-              rulesQuery.isFetching ? "animate-spin" : ""
-            }`}
-          />
-          <span>Refresh</span>
-        </button>
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <button
+            type="button"
+            onClick={() => void rulesQuery.refetch()}
+            disabled={rulesQuery.isFetching}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-soroban/40 hover:bg-surface-elevated disabled:opacity-60"
+          >
+            <RefreshCw
+              className={`h-3.5 w-3.5 text-soroban ${
+                rulesQuery.isFetching ? "animate-spin" : ""
+              }`}
+            />
+            <span>Refresh</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={!canWrite}
+            onClick={() => setIsBuilderOpen(true)}
+            title={
+              canWrite
+                ? "Create a new anomaly detection rule"
+                : "Requires write:rules scope"
+            }
+            className="inline-flex items-center gap-1.5 rounded-lg bg-soroban px-3.5 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-soroban/90 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>Create Rule</span>
+          </button>
+        </div>
       </div>
 
       {/* Filter Bar */}
@@ -552,6 +573,48 @@ export function RulesView() {
                   "Delete Rule"
                 )}
               </Button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Create Rule Builder Modal */}
+      {isBuilderOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="rule-builder-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-obsidian/80 p-4 backdrop-blur-xs"
+        >
+          <div className="my-8 w-full max-w-2xl overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
+            <div className="flex items-center justify-between border-b border-border bg-obsidian/80 px-5 py-4">
+              <div>
+                <h3
+                  id="rule-builder-modal-title"
+                  className="text-sm font-semibold text-foreground"
+                >
+                  Create Anomaly Detection Rule
+                </h3>
+                <p className="text-[11px] text-muted-foreground">
+                  Configure detector parameters and bind notification channels
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsBuilderOpen(false)}
+                aria-label="Close rule builder"
+                className="rounded-lg p-1.5 text-muted-foreground hover:bg-surface-elevated hover:text-foreground"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="p-5">
+              <RuleBuilderForm
+                defaultContractId={
+                  contractFilter === "ALL" ? "" : contractFilter
+                }
+                onSuccess={() => setIsBuilderOpen(false)}
+                onCancel={() => setIsBuilderOpen(false)}
+              />
             </div>
           </div>
         </div>
