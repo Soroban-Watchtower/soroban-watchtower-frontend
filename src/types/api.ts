@@ -53,8 +53,10 @@ export type ApiKeyScope =
 export type AlertStatus = "OPEN" | "ACKNOWLEDGED" | "RESOLVED";
 
 export type RuleType =
-  | "OUTFLOW_VELOCITY"
-  | "LARGE_TRANSFER"
+  | "LARGE_VALUE_TRANSFER"
+  | "RAPID_DRAIN"
+  | "EMERGENCY_PAUSE"
+  | "FAILED_TX_BURST"
   | "UNAUTHORIZED_ADMIN"
   | "CONTRACT_UPGRADE"
   | "EVENT_PATTERN"

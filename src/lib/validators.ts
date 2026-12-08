@@ -74,8 +74,10 @@ export const channelTypeSchema = z.enum([
 ]);
 
 export const ruleTypeSchema = z.enum([
-  "OUTFLOW_VELOCITY",
-  "LARGE_TRANSFER",
+  "LARGE_VALUE_TRANSFER",
+  "RAPID_DRAIN",
+  "EMERGENCY_PAUSE",
+  "FAILED_TX_BURST",
   "UNAUTHORIZED_ADMIN",
   "CONTRACT_UPGRADE",
   "EVENT_PATTERN",
