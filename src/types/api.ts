@@ -26,6 +26,7 @@ export type DeliveryStatus =
 
 export type ActionStatus =
   | "PENDING"
+  | "SIMULATED"
   | "DRY_RUN"
   | "SUBMITTED"
   | "CONFIRMED"
@@ -108,7 +109,10 @@ export interface DefenderActionExecution {
   status: ActionStatus;
   functionName: string;
   txHash?: string;
+  ledger?: number;
   simulatedFeeStroops?: string;
+  executionLatencyMs?: number;
+  latencyMs?: number;
   errorMessage?: string;
   executedAt: string;
 }

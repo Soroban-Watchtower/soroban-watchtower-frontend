@@ -26,6 +26,7 @@ export interface DefenderStatus {
   guardianAddress: string | null;
   guardianBalanceStroops?: string | null;
   network?: Network;
+  networkPassphrase?: string;
   rpcUrl?: string;
   maxResourceFeeStroops?: string;
   totalExecutions?: number;
