@@ -5,10 +5,12 @@ import {
   AlertTriangle,
   ChevronLeft,
   ChevronRight,
+  Plus,
   RefreshCw,
   Search,
 } from "lucide-react";
 import { ContractTable } from "@/components/contracts/ContractTable";
+import { RegisterContractModal } from "@/components/contracts/RegisterContractModal";
 import {
   useContracts,
   useDeleteContract,
@@ -29,6 +31,7 @@ export function ContractsView() {
     "ALL"
   );
   const [page, setPage] = useState(1);
+  const [isRegisterOpen, setIsRegisterOpen] = useState(false);
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
@@ -100,6 +103,21 @@ export function ContractsView() {
               }`}
             />
             <span>Refresh</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={!canWrite}
+            onClick={() => setIsRegisterOpen(true)}
+            title={
+              canWrite
+                ? "Register a new Soroban contract"
+                : "Requires write:contracts scope"
+            }
+            className="inline-flex items-center gap-1.5 rounded-lg bg-soroban px-3.5 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-soroban/90 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>Register Contract</span>
           </button>
         </div>
       </div>
@@ -227,6 +245,11 @@ export function ContractsView() {
           </div>
         </div>
       )}
+      {/* Register Contract Modal */}
+      <RegisterContractModal
+        open={isRegisterOpen}
+        onClose={() => setIsRegisterOpen(false)}
+      />
     </div>
   );
 }
