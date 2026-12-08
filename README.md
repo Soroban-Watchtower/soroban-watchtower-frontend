@@ -73,7 +73,7 @@ flowchart LR
 | **Client State** | `zustand` `5` (persisted `sessionStorage` auth + bounded SSE ring buffer) |
 | **Forms & Validation** | `react-hook-form` `7`, `zod` `4`, `@hookform/resolvers` |
 | **Charts & Toasts** | `recharts` `3`, `sonner` `2` |
-| **Linting & Security** | ESLint `10` (`eslint-config-next`), HTTP security headers (`next.config.ts`), ClamAV, Trivy, CodeQL, `npm audit` |
+| **Linting & Security** | ESLint `10` (`eslint-config-next`), HTTP security headers (`next.config.ts`), ClamAV Malware Scan |
 
 ---
 
@@ -144,7 +144,7 @@ soroban-watchtower-frontend/
 │   └── workflows/
 │       ├── ci.yml                # Lint, typegen, typecheck, test, and production build
 │       ├── cd.yml                # Build artifact + secret-gated Vercel production deploy
-│       └── security.yml          # ClamAV malware scan, Trivy, npm audit, CodeQL, Dependency Review
+│       └── security.yml          # ClamAV malware scan
 ├── public/                       # Static assets (logo.svg, og-image.png)
 ├── src/
 │   ├── app/                      # Next.js 16 App Router pages & layouts
