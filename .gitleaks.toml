@@ -1,0 +1,29 @@
+title = "Soroban Watchtower Frontend Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "soroban-watchtower-api-key"
+description = "Soroban Watchtower live API key (sb_live_...)"
+regex = '''sb_live_[A-Za-z0-9_\-]{16,}'''
+tags = ["key", "watchtower", "api-key"]
+
+[[rules]]
+id = "stellar-secret-seed"
+description = "Stellar Ed25519 Secret Seed (S... StrKey)"
+regex = '''\bS[A-Z2-7]{55}\b'''
+tags = ["key", "stellar", "soroban", "guardian"]
+
+[allowlist]
+description = "Allow documentation examples and placeholder tokens"
+regexes = [
+  '''sb_live_your_scoped_key''',
+  '''sb_live_replace_with_secure_key''',
+  '''sb_live_xxxxxxxxxxxxxxxxxxxxxxxx''',
+  '''whsec_xxxxxxxxxxxxxxxx''',
+]
+paths = [
+  '''\.env\.example$''',
+  '''package-lock\.json$''',
+]

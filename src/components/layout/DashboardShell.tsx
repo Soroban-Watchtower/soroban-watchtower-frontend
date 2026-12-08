@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
 import { useLiveStream } from "@/hooks/use-live-stream";
@@ -26,12 +26,24 @@ export function DashboardShell({ children }: DashboardShellProps) {
 
   return (
     <div className="flex min-h-screen bg-background text-foreground">
-      <Sidebar
-        mobileOpen={mobileMenuOpen}
-        onCloseMobile={() => setMobileMenuOpen(false)}
-      />
+      <Suspense
+        fallback={
+          <aside className="hidden w-64 shrink-0 border-r border-sidebar-border bg-sidebar lg:block" />
+        }
+      >
+        <Sidebar
+          mobileOpen={mobileMenuOpen}
+          onCloseMobile={() => setMobileMenuOpen(false)}
+        />
+      </Suspense>
       <div className="flex min-w-0 flex-1 flex-col">
-        <Topbar onOpenMobileMenu={() => setMobileMenuOpen(true)} />
+        <Suspense
+          fallback={
+            <header className="h-14 border-b border-border bg-obsidian/90" />
+          }
+        >
+          <Topbar onOpenMobileMenu={() => setMobileMenuOpen(true)} />
+        </Suspense>
         <main className="flex-1 p-4 sm:p-6">{children}</main>
       </div>
     </div>
