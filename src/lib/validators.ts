@@ -129,6 +129,8 @@ export const responseActionPolicySchema = z.object({
   ]),
   targetContractId: contractIdSchema.optional(),
   functionName: z.string().trim().min(1).max(64).optional(),
+  maxResourceFee: z.string().trim().regex(/^\d+$/).optional(),
+  simulationOnly: z.boolean().optional(),
   args: z.array(z.unknown()).optional(),
   minSeverity: severitySchema,
   cooldownSeconds: z.number().int().min(0).max(86_400),

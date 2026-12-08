@@ -15,13 +15,22 @@ import {
   X,
 } from "lucide-react";
 import { ChannelTypeBadge } from "@/components/channels/ChannelTypeBadge";
+import {
+  ActionPolicyEditor,
+  DEFAULT_ACTION_POLICY_DRAFT,
+  type ActionPolicyDraft,
+} from "@/components/rules/ActionPolicyEditor";
 import { Button } from "@/components/ui/button";
 import { useContracts } from "@/hooks/use-contracts";
 import { useCreateRule } from "@/hooks/use-rules";
 import { apiClient, isApiError } from "@/lib/api-client";
 import { formatStroops, shortenAddress } from "@/lib/formatters";
 import { contractIdSchema, severitySchema } from "@/lib/validators";
-import type { AnomalyRule, NotificationChannel } from "@/types/api";
+import type {
+  AnomalyRule,
+  NotificationChannel,
+  ResponseActionPolicy,
+} from "@/types/api";
 
 const SUPPORTED_DETECTORS = [
   "LARGE_VALUE_TRANSFER",
@@ -183,6 +192,14 @@ export function RuleBuilderForm({
   const createRule = useCreateRule();
 
   const [topicDraft, setTopicDraft] = useState("");
+  const [actionPolicy, setActionPolicy] = useState<ActionPolicyDraft>(
+    DEFAULT_ACTION_POLICY_DRAFT
+  );
+  const [policyErrors, setPolicyErrors] = useState<{
+    functionName?: string;
+    maxResourceFee?: string;
+    cooldownSeconds?: string;
+  }>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
@@ -257,6 +274,54 @@ export function RuleBuilderForm({
 
   async function onSubmit(values: RuleBuilderValues): Promise<void> {
     setSubmitError(null);
+    setPolicyErrors({});
+
+    let resolvedActionPolicy: ResponseActionPolicy | undefined;
+    if (actionPolicy.enabled) {
+      const nextPolicyErrors: {
+        functionName?: string;
+        maxResourceFee?: string;
+        cooldownSeconds?: string;
+      } = {};
+
+      if (!actionPolicy.functionName.trim()) {
+        nextPolicyErrors.functionName = "Function name is required (e.g. pause).";
+      }
+      if (
+        !STROOPS_DIGITS_REGEX.test(actionPolicy.maxResourceFee.trim()) ||
+        actionPolicy.maxResourceFee.trim() === "0"
+      ) {
+        nextPolicyErrors.maxResourceFee =
+          "Enter a positive integer max resource fee in stroops.";
+      }
+      if (
+        actionPolicy.cooldownSeconds < 0 ||
+        actionPolicy.cooldownSeconds > 86_400
+      ) {
+        nextPolicyErrors.cooldownSeconds =
+          "Cooldown must be between 0 and 86,400 seconds.";
+      }
+
+      if (Object.keys(nextPolicyErrors).length > 0) {
+        setPolicyErrors(nextPolicyErrors);
+        return;
+      }
+
+      resolvedActionPolicy = {
+        enabled: true,
+        mode: actionPolicy.simulationOnly ? "DRY_RUN" : "ACTIVE",
+        actionType:
+          actionPolicy.functionName.trim() === "pause"
+            ? "PAUSE_CONTRACT"
+            : "CUSTOM_INVOCATION",
+        targetContractId: values.contractId,
+        functionName: actionPolicy.functionName.trim(),
+        maxResourceFee: actionPolicy.maxResourceFee.trim(),
+        simulationOnly: actionPolicy.simulationOnly,
+        minSeverity: values.severity,
+        cooldownSeconds: actionPolicy.cooldownSeconds,
+      };
+    }
 
     let config: Record<string, unknown> = {};
     let windowSeconds: number | undefined;
@@ -317,6 +382,7 @@ export function RuleBuilderForm({
         config,
         channelIds:
           values.channelIds.length > 0 ? values.channelIds : undefined,
+        actionPolicy: resolvedActionPolicy,
       });
       onSuccess?.(created);
     } catch (err) {
@@ -793,6 +859,13 @@ export function RuleBuilderForm({
           </div>
         )}
       </div>
+
+      {/* Automated Action Policy Editor (Optional Collapsible) */}
+      <ActionPolicyEditor
+        value={actionPolicy}
+        onChange={setActionPolicy}
+        errors={policyErrors}
+      />
 
       {/* Form Actions */}
       <div className="flex items-center justify-end gap-2.5 border-t border-border pt-4">

@@ -89,6 +89,8 @@ export interface ResponseActionPolicy {
   actionType: "PAUSE_CONTRACT" | "CUSTOM_INVOCATION" | "WEBHOOK_TRIGGER";
   targetContractId?: string;
   functionName?: string;
+  maxResourceFee?: string;
+  simulationOnly?: boolean;
   args?: unknown[];
   minSeverity: Severity;
   cooldownSeconds: number;
