@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { AlertDetailView } from "./alert-detail-view";
 
 export const metadata: Metadata = {
   title: "Alert Forensics & Delivery Logs",
@@ -11,22 +12,28 @@ async function AlertDetailContent({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-
-  return (
-    <section className="space-y-4">
-      <h1 className="text-2xl font-semibold tracking-tight">
-        Alert Forensics &amp; Delivery Logs
-      </h1>
-      <p className="font-mono text-sm text-zinc-400">Alert ID: {id}</p>
-    </section>
-  );
+  return <AlertDetailView id={id} />;
 }
 
 export default function AlertDetailPage({
   params,
 }: PageProps<"/dashboard/alerts/[id]">) {
   return (
-    <Suspense fallback={<div className="text-sm text-zinc-400">Loading alert...</div>}>
+    <Suspense
+      fallback={
+        <div className="space-y-4">
+          <div className="h-24 animate-pulse rounded-xl bg-surface-elevated/60" />
+          <div className="grid gap-4 md:grid-cols-3">
+            {[0, 1, 2].map((i) => (
+              <div
+                key={i}
+                className="h-36 animate-pulse rounded-xl bg-surface-elevated/60"
+              />
+            ))}
+          </div>
+        </div>
+      }
+    >
       <AlertDetailContent params={params} />
     </Suspense>
   );
