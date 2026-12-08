@@ -32,7 +32,7 @@ export interface ContractTelemetry {
 }
 
 export interface ContractTelemetryParams {
-  window?: "15m" | "1h" | "6h" | "24h" | "7d";
+  window?: "5m" | "15m" | "1h" | "6h" | "24h" | "7d";
   interval?: string;
   from?: string;
   to?: string;

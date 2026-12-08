@@ -4,15 +4,6 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import {
   Activity,
   AlertTriangle,
   ArrowLeft,
@@ -30,11 +21,12 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { SeverityBadge } from "@/components/alerts/SeverityBadge";
-import { useContract, useUpdateContract } from "@/hooks/use-contracts";
 import {
-  useContractTelemetry,
-  type ContractTelemetryParams,
-} from "@/hooks/use-telemetry";
+  OutflowVelocityChart,
+  type ChartTimeWindow,
+} from "@/components/charts/OutflowVelocityChart";
+import { useContract, useUpdateContract } from "@/hooks/use-contracts";
+import { useContractTelemetry } from "@/hooks/use-telemetry";
 import { apiClient, isApiError } from "@/lib/api-client";
 import {
   copyToClipboard,
@@ -54,26 +46,11 @@ export interface ContractDetailViewProps {
   id: string;
 }
 
-const TIME_WINDOWS: Array<NonNullable<ContractTelemetryParams["window"]>> = [
-  "15m",
-  "1h",
-  "6h",
-  "24h",
-  "7d",
-];
-
-function formatSeriesTime(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  const hh = String(d.getUTCHours()).padStart(2, "0");
-  const mm = String(d.getUTCMinutes()).padStart(2, "0");
-  return `${hh}:${mm}`;
-}
+const TIME_WINDOWS: ChartTimeWindow[] = ["5m", "15m", "1h", "24h"];
 
 export function ContractDetailView({ id }: ContractDetailViewProps) {
   const canWrite = useHasScope("write:contracts");
-  const [windowRange, setWindowRange] =
-    useState<NonNullable<ContractTelemetryParams["window"]>>("1h");
+  const [windowRange, setWindowRange] = useState<ChartTimeWindow>("1h");
   const [copied, setCopied] = useState(false);
 
   const contractQuery = useContract(id);
@@ -134,16 +111,6 @@ export function ContractDetailView({ id }: ContractDetailViewProps) {
   const burstRate = telemetry?.burstRate ?? telemetry?.eventsPerMinute ?? null;
   const cursorLag =
     telemetry?.ledgerCursorLag ?? telemetry?.cursorLag ?? null;
-
-  const chartData = useMemo(
-    () =>
-      (telemetry?.series ?? []).map((point) => ({
-        time: formatSeriesTime(point.timestamp),
-        events: point.eventCount,
-        failed: point.failedTxCount ?? 0,
-      })),
-    [telemetry?.series]
-  );
 
   const isRefreshing =
     contractQuery.isFetching ||
@@ -404,89 +371,14 @@ export function ContractDetailView({ id }: ContractDetailViewProps) {
         </div>
       </div>
 
-      {/* Telemetry Event Rate Chart */}
-      <section className="rounded-xl border border-border bg-card p-5">
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <h3 className="text-sm font-semibold text-foreground">
-              Contract Event Activity ({windowRange})
-            </h3>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              Time-series telemetry from{" "}
-              <code className="font-ledger text-soroban">
-                /api/v1/telemetry/{shortenAddress(telemetryTargetId, 6, 4)}
-              </code>
-            </p>
-          </div>
-          <span className="font-ledger text-xs text-muted-foreground">
-            Total: {(telemetry?.totalEvents ?? 0).toLocaleString("en-US")} events
-          </span>
-        </div>
-
-        <div className="mt-4 h-56 w-full">
-          {chartData.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center rounded-lg border border-dashed border-border bg-obsidian/40 text-center">
-              <Activity className="h-5 w-5 text-muted-foreground" />
-              <p className="mt-2 text-xs font-medium text-foreground">
-                No telemetry series points in the {windowRange} window
-              </p>
-            </div>
-          ) : (
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart
-                data={chartData}
-                margin={{ top: 8, right: 12, left: -18, bottom: 0 }}
-              >
-                <defs>
-                  <linearGradient
-                    id="contractTelemetryFill"
-                    x1="0"
-                    y1="0"
-                    x2="0"
-                    y2="1"
-                  >
-                    <stop offset="5%" stopColor="#06B6D4" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#06B6D4" stopOpacity={0.02} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="#1E293B"
-                  vertical={false}
-                />
-                <XAxis
-                  dataKey="time"
-                  tick={{ fill: "#94A3B8", fontSize: 11 }}
-                  axisLine={{ stroke: "#1E293B" }}
-                  tickLine={false}
-                />
-                <YAxis
-                  allowDecimals={false}
-                  tick={{ fill: "#94A3B8", fontSize: 11 }}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "#090D16",
-                    borderColor: "#1E293B",
-                    borderRadius: "8px",
-                    fontSize: "12px",
-                  }}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="events"
-                  name="Events"
-                  stroke="#06B6D4"
-                  strokeWidth={2}
-                  fill="url(#contractTelemetryFill)"
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          )}
-        </div>
-      </section>
+      {/* Outflow Velocity & Event Frequency Chart */}
+      <OutflowVelocityChart
+        series={telemetry?.series}
+        window={windowRange}
+        onWindowChange={setWindowRange}
+        isLoading={telemetryQuery.isLoading}
+        subtitle={`Live rolling outflow & event spikes for ${shortenAddress(telemetryTargetId, 6, 4)}`}
+      />
 
       {/* Lower Two-Column Grid: Rules & Recent Events */}
       <div className="grid gap-5 lg:grid-cols-12">
