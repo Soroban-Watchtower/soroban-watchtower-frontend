@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
+import { AlertsView } from "./alerts-view";
 
 export const metadata: Metadata = {
   title: "Alerts Feed",
@@ -6,13 +8,15 @@ export const metadata: Metadata = {
 
 export default function AlertsPage() {
   return (
-    <section className="space-y-4">
-      <h1 className="text-2xl font-semibold tracking-tight">
-        Alerts Feed &amp; Filters
-      </h1>
-      <p className="text-sm text-zinc-400">
-        Triage real-time anomaly alerts across monitored Soroban contracts.
-      </p>
-    </section>
+    <Suspense
+      fallback={
+        <div className="space-y-3">
+          <div className="h-14 animate-pulse rounded-xl bg-surface-elevated/60" />
+          <div className="h-64 animate-pulse rounded-xl bg-surface-elevated/60" />
+        </div>
+      }
+    >
+      <AlertsView />
+    </Suspense>
   );
 }
