@@ -31,5 +31,5 @@ If you discover a security vulnerability (such as XSS, CSRF, RBAC bypass, secret
 
 - **No hardcoded secrets**: Operator API keys (`sb_live_...` or Master Keys) are stored only in browser `sessionStorage` (`src/store/auth-store.ts`) and cleared automatically when the tab closes or on logout.
 - **Strict HTTP security headers**: Configured in `next.config.ts` (`Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, and `poweredByHeader: false`).
-- **Automated scanning**: Every push and pull request runs `npm audit --audit-level=high`, Gitleaks secret scanning, GitHub CodeQL JavaScript/TypeScript static analysis, and Dependency Review.
+- **Automated scanning**: Every push and pull request runs ClamAV malware scanning, Trivy filesystem vulnerability/secret/misconfiguration scanning, `npm audit --audit-level=high`, GitHub CodeQL JavaScript/TypeScript static analysis, and PR Dependency Review.
 - **No private keys in frontend**: Soroban Guardian signing keys live exclusively on `soroban-watchtower-backend`; this frontend only displays public `G...` addresses and invokes authenticated REST/SSE endpoints.

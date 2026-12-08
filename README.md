@@ -73,7 +73,7 @@ flowchart LR
 | **Client State** | `zustand` `5` (persisted `sessionStorage` auth + bounded SSE ring buffer) |
 | **Forms & Validation** | `react-hook-form` `7`, `zod` `4`, `@hookform/resolvers` |
 | **Charts & Toasts** | `recharts` `3`, `sonner` `2` |
-| **Linting & Security** | ESLint `10` (`eslint-config-next`), HTTP security headers (`next.config.ts`), Gitleaks, CodeQL, Dependabot |
+| **Linting & Security** | ESLint `10` (`eslint-config-next`), HTTP security headers (`next.config.ts`), ClamAV, Trivy, CodeQL, `npm audit` |
 
 ---
 
@@ -141,11 +141,10 @@ Every script below is defined in `package.json`:
 ```text
 soroban-watchtower-frontend/
 ├── .github/
-│   ├── dependabot.yml            # Weekly npm & GitHub Actions security updates
 │   └── workflows/
 │       ├── ci.yml                # Lint, typegen, typecheck, test, and production build
 │       ├── cd.yml                # Build artifact + secret-gated Vercel production deploy
-│       └── security.yml          # npm audit, Gitleaks, CodeQL, Dependency Review
+│       └── security.yml          # ClamAV malware scan, Trivy, npm audit, CodeQL, Dependency Review
 ├── public/                       # Static assets (logo.svg, og-image.png)
 ├── src/
 │   ├── app/                      # Next.js 16 App Router pages & layouts
@@ -161,7 +160,6 @@ soroban-watchtower-frontend/
 │   └── types/                    # Backend-aligned TypeScript domain types (api.ts)
 ├── tests/                        # Scaffolded unit/ and e2e/ test directories
 ├── .env.example                  # Environment variable template
-├── .gitleaks.toml                # Custom Gitleaks rules for sb_live_ & Stellar S... seeds
 ├── next.config.ts                # Next.js 16 config + strict HTTP security headers
 ├── tailwind.config.ts            # Institutional dark-mode security palette
 ├── SECURITY.md                   # Responsible vulnerability disclosure policy
