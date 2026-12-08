@@ -10,10 +10,9 @@ import {
   RefreshCw,
   ShieldCheck,
   Trash2,
-  X,
 } from "lucide-react";
 import { SeverityBadge } from "@/components/alerts/SeverityBadge";
-import { ChannelForm } from "@/components/channels/ChannelForm";
+import { AddChannelModal } from "@/components/channels/AddChannelModal";
 import {
   CHANNEL_PROVIDER_META,
   ChannelTypeBadge,
@@ -310,44 +309,11 @@ export function ChannelsView() {
       )}
 
       {/* Add Channel Modal */}
-      {isAddOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="add-channel-title"
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-obsidian/80 p-4 backdrop-blur-xs"
-        >
-          <div className="my-8 w-full max-w-xl overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
-            <div className="flex items-center justify-between border-b border-border bg-obsidian/80 px-5 py-4">
-              <div>
-                <h3
-                  id="add-channel-title"
-                  className="text-sm font-semibold text-foreground"
-                >
-                  Add War-Room Notification Channel
-                </h3>
-                <p className="text-[11px] text-muted-foreground">
-                  Secrets are encrypted at rest with AES-256-GCM
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsAddOpen(false)}
-                aria-label="Close add channel modal"
-                className="rounded-lg p-1.5 text-muted-foreground hover:bg-surface-elevated hover:text-foreground"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="p-5">
-              <ChannelForm
-                onSuccess={() => setIsAddOpen(false)}
-                onCancel={() => setIsAddOpen(false)}
-              />
-            </div>
-          </div>
-        </div>
-      )}
+      <AddChannelModal
+        open={isAddOpen}
+        onClose={() => setIsAddOpen(false)}
+        defaultType={typeFilter === "ALL" ? "DISCORD" : typeFilter}
+      />
 
       {/* Delete Channel Confirmation Modal */}
       {pendingDelete && (

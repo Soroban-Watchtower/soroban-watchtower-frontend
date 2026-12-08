@@ -81,11 +81,16 @@ const channelFormSchema = z
 type ChannelFormValues = z.infer<typeof channelFormSchema>;
 
 export interface ChannelFormProps {
+  defaultType?: ChannelType;
   onSuccess?: (channel: NotificationChannel) => void;
   onCancel?: () => void;
 }
 
-export function ChannelForm({ onSuccess, onCancel }: ChannelFormProps) {
+export function ChannelForm({
+  defaultType = "DISCORD",
+  onSuccess,
+  onCancel,
+}: ChannelFormProps) {
   const createChannel = useCreateChannel();
   const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -99,7 +104,7 @@ export function ChannelForm({ onSuccess, onCancel }: ChannelFormProps) {
     resolver: zodResolver(channelFormSchema),
     defaultValues: {
       name: "",
-      type: "DISCORD",
+      type: defaultType,
       minSeverity: "HIGH",
       webhookUrl: "",
       botToken: "",
