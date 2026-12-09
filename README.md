@@ -213,10 +213,7 @@ See [SECURITY.md](SECURITY.md) for responsible vulnerability disclosure, HTTP se
 
 ## Contributing
 
-1. Fork the repository and create a feature branch (`git checkout -b feat/your-feature`).
-2. Follow the existing TypeScript, Tailwind CSS v4, and ESLint conventions.
-3. Verify `npm run lint`, `npm run typecheck`, and `npm run build` pass with zero errors.
-4. Open a pull request with a clear description of the changes.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and follow our [Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request.
 
 ## License
 
