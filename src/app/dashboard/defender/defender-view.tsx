@@ -9,11 +9,13 @@ import {
   ChevronRight,
   Copy,
   ExternalLink,
+  FlaskConical,
   RefreshCw,
   ShieldAlert,
   ShieldCheck,
 } from "lucide-react";
 import { toast } from "sonner";
+import { DryRunSimulatorModal } from "@/components/defender/DryRunSimulatorModal";
 import { GuardianStatusCard } from "@/components/defender/GuardianStatusCard";
 import { useContracts } from "@/hooks/use-contracts";
 import {
@@ -65,6 +67,7 @@ export function DefenderView() {
   const [statusFilter, setStatusFilter] = useState<"ALL" | ActionStatus>("ALL");
   const [contractFilter, setContractFilter] = useState<string>("ALL");
   const [page, setPage] = useState(1);
+  const [isSimOpen, setIsSimOpen] = useState(false);
   const [copiedTxId, setCopiedTxId] = useState<string | null>(null);
 
   const statusQuery = useDefenderStatus();
@@ -112,19 +115,30 @@ export function DefenderView() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={handleRefresh}
-          disabled={isRefreshing}
-          className="inline-flex items-center gap-1.5 self-start rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-soroban/40 hover:bg-surface-elevated disabled:opacity-60 sm:self-auto"
-        >
-          <RefreshCw
-            className={`h-3.5 w-3.5 text-soroban ${
-              isRefreshing ? "animate-spin" : ""
-            }`}
-          />
-          <span>Refresh</span>
-        </button>
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <button
+            type="button"
+            onClick={handleRefresh}
+            disabled={isRefreshing}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-soroban/40 hover:bg-surface-elevated disabled:opacity-60"
+          >
+            <RefreshCw
+              className={`h-3.5 w-3.5 text-soroban ${
+                isRefreshing ? "animate-spin" : ""
+              }`}
+            />
+            <span>Refresh</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsSimOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-soroban px-3.5 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-soroban/90"
+          >
+            <FlaskConical className="h-3.5 w-3.5" />
+            <span>Dry-Run Simulator</span>
+          </button>
+        </div>
       </div>
 
       {/* Guardian Status Card */}
@@ -405,6 +419,12 @@ export function DefenderView() {
           </div>
         )}
       </section>
+      {/* Dry-Run Circuit-Breaker Simulator Modal */}
+      <DryRunSimulatorModal
+        open={isSimOpen}
+        onClose={() => setIsSimOpen(false)}
+        defaultContractId={contractFilter === "ALL" ? "" : contractFilter}
+      />
     </div>
   );
 }
