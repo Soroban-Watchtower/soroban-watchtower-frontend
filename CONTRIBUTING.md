@@ -30,15 +30,25 @@ By participating in this project, you agree to abide by our [Code of Conduct](CO
    git clone https://github.com/<your-username>/soroban-watchtower-frontend.git
    cd soroban-watchtower-frontend
    ```
-2. Install dependencies:
+2. Add the upstream remote and switch to the **`contributions`** integration branch:
+   ```bash
+   git remote add upstream https://github.com/Soroban-Watchtower/soroban-watchtower-frontend.git
+   git fetch upstream
+   git checkout -b contributions upstream/contributions
+   ```
+3. Create your feature branch from **`contributions`**:
+   ```bash
+   git checkout -b feat/<short-topic>
+   ```
+4. Install dependencies:
    ```bash
    npm ci
    ```
-3. Copy the environment template:
+5. Copy the environment template:
    ```bash
    cp .env.example .env.local
    ```
-4. Start the Next.js development server:
+6. Start the Next.js development server:
    ```bash
    npm run dev
    ```
@@ -58,6 +68,7 @@ By participating in this project, you agree to abide by our [Code of Conduct](CO
 
 ## Branch & Commit Conventions
 
+- **Base / Target Branch**: All contributor work **must** branch off and open Pull Requests against the **`contributions`** branch (never directly against `main`). Maintainers periodically review and merge `contributions` into `main` for releases.
 - **Branch naming**: `feat/<short-topic>`, `fix/<short-topic>`, `chore/<short-topic>`, `docs/<short-topic>`
 - **Conventional Commits**:
   - `feat(contracts): ...`
@@ -80,6 +91,7 @@ npm run build
 ```
 
 When opening your PR:
+- Set the **base branch** to **`contributions`** (`Soroban-Watchtower:contributions`).
 - Reference the related issue (`Closes #<issue-number>`).
 - Provide a clear summary of what changed and why.
 - Include screenshots or short recordings for UI changes.

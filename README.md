@@ -213,7 +213,7 @@ See [SECURITY.md](SECURITY.md) for responsible vulnerability disclosure, HTTP se
 
 ## Contributing
 
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and follow our [Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request.
+Contributions are welcome! All contributor branches and Pull Requests should target the **`contributions`** branch (not `main`). Please read [CONTRIBUTING.md](CONTRIBUTING.md) and follow our [Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request.
 
 ## License
 
